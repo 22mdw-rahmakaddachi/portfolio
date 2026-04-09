@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rahma Kaddachi – Portfolio</title>
+  <style>
+    :root {
+      --dark: #0d1117;
+      --dark2: #161b22;
+      --dark3: #21262d;
+      --accent: #58a6ff;
+      --accent2: #f78166;
+      --text: #c9d1d9;
+      --text2: #8b949e;
+      --white: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--dark); color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #30363d;
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { font-size: 18px; font-weight: 700; color: var(--white); }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 60px 60px; max-width: 1100px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      max-width: 100%;
+      padding: 0 80px;
+      background: radial-gradient(ellipse at 70% 50%, rgba(88,166,255,0.07) 0%, transparent 60%);
+    }
+    .hero-content { max-width: 600px; }
+    .hero-greeting { font-size: 16px; color: var(--accent); margin-bottom: 12px; letter-spacing: 2px; text-transform: uppercase; }
+    .hero-name { font-size: 56px; font-weight: 800; color: var(--white); line-height: 1.1; margin-bottom: 10px; }
+    .hero-name span { color: var(--accent); }
+    .hero-title { font-size: 22px; color: var(--text2); margin-bottom: 20px; }
+    .hero-desc { font-size: 15px; line-height: 1.8; color: var(--text); margin-bottom: 32px; max-width: 520px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 11px 26px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all .2s; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #0d1117; }
+    .btn-primary:hover { background: #79b8ff; }
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+    .btn-outline:hover { background: rgba(88,166,255,0.1); }
+    .hero-social { display: flex; gap: 16px; margin-top: 28px; }
+    .hero-social a {
+      color: var(--text2); text-decoration: none; font-size: 13px;
+      display: flex; align-items: center; gap: 6px;
+      border: 1px solid #30363d; padding: 7px 14px; border-radius: 6px;
+      transition: all .2s;
+    }
+    .hero-social a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── SECTION TITLE ── */
+    .sec-title {
+      font-size: 28px; font-weight: 700; color: var(--white);
+      margin-bottom: 8px;
+    }
+    .sec-title span { color: var(--accent); }
+    .sec-line { width: 50px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 40px; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .about-avatar {
+      width: 220px; height: 220px; border-radius: 50%;
+      background: var(--dark3);
+      border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px; font-weight: 800; color: var(--accent);
+      margin: 0 auto;
+    }
+    .about-text p { font-size: 14.5px; line-height: 1.8; color: var(--text); margin-bottom: 14px; }
+    .about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .about-info-item { font-size: 13px; }
+    .about-info-item span { color: var(--accent); font-weight: 600; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--dark2); max-width: 100%; }
+    #skills > div { max-width: 1100px; margin: 0 auto; padding: 60px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .skill-card {
+      background: var(--dark3); border-radius: 10px; padding: 20px;
+      border: 1px solid #30363d; transition: border-color .2s;
+    }
+    .skill-card:hover { border-color: var(--accent); }
+    .skill-card h4 { font-size: 13px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .skill-tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-tag {
+      background: rgba(88,166,255,0.1); color: var(--accent);
+      padding: 4px 10px; border-radius: 20px; font-size: 12px;
+      border: 1px solid rgba(88,166,255,0.2);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card {
+      background: var(--dark2); border-radius: 12px; padding: 22px;
+      border: 1px solid #30363d; transition: all .25s;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(88,166,255,0.1); }
+    .project-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .project-icon { font-size: 28px; }
+    .project-card h3 { font-size: 15px; font-weight: 700; color: var(--white); }
+    .project-card p { font-size: 13px; color: var(--text2); line-height: 1.6; flex: 1; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .project-stack span {
+      font-size: 11px; color: var(--accent2);
+      background: rgba(247,129,102,0.1); border: 1px solid rgba(247,129,102,0.2);
+      padding: 2px 8px; border-radius: 12px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item { display: flex; gap: 20px; padding-bottom: 30px; position: relative; }
+    .exp-item:not(:last-child)::before {
+      content: ''; position: absolute; left: 19px; top: 40px;
+      width: 2px; height: calc(100% - 10px); background: #30363d;
+    }
+    .exp-dot {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: var(--dark3); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; z-index: 1;
+    }
+    .exp-content { padding-top: 6px; }
+    .exp-date { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 3px; }
+    .exp-title { font-size: 15px; font-weight: 700; color: var(--white); }
+    .exp-company { font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+    .exp-desc { font-size: 13px; color: var(--text); line-height: 1.6; }
+    .exp-desc li { margin-left: 16px; margin-bottom: 2px; }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--dark2); max-width: 100%; }
+    #education > div { max-width: 1100px; margin: 0 auto; padding: 60px; }
+    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .edu-card {
+      background: var(--dark3); border-radius: 10px; padding: 22px;
+      border: 1px solid #30363d; border-top: 3px solid var(--accent);
+    }
+    .edu-year { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .edu-degree { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .edu-school { font-size: 13px; color: var(--text2); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--dark2); padding: 14px 18px; border-radius: 8px;
+      border: 1px solid #30363d;
+    }
+    .contact-item .ci-icon { font-size: 20px; }
+    .contact-item .ci-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-item .ci-value { font-size: 13.5px; color: var(--white); }
+    .contact-item a { color: var(--accent); text-decoration: none; font-size: 13px; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-card {
+      background: var(--dark2); border-radius: 12px; padding: 30px;
+      border: 1px solid #30363d; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; text-align: center;
+    }
+    .contact-card p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 30px;
+      border-top: 1px solid #30363d;
+      font-size: 13px; color: var(--text2);
+    }
+    footer span { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RK<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-content">
+    <div class="hero-greeting">👋 Bonjour, je suis</div>
+    <div class="hero-name">Rahma<br/><span>Kaddachi</span></div>
+    <div class="hero-title">Ingénieure Logiciel & Développeuse Full-Stack</div>
+    <p class="hero-desc">
+      Étudiante en cycle ingénieur à ESPRIT, passionnée par le développement web, mobile et les nouvelles technologies.
+      Je conçois des applications complètes — du backend au frontend — avec une attention particulière à l'expérience utilisateur.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+    <div class="hero-social">
+      <a href="https://www.linkedin.com/in/rahma-kaddachi-241214331/" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/22mdwrahmakaddachi" target="_blank">💻 GitHub</a>
+      <a href="mailto:rahmabenali17@gmail.com">✉ Email</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-title">À <span>propos</span></div>
+  <div class="sec-line"></div>
+  <div class="about-grid">
+    <div><div class="about-avatar">RK</div></div>
+    <div class="about-text">
+      <p>Je suis Rahma Kaddachi, ingénieure en formation à ESPRIT (Tunis), titulaire d'une licence en multimédia et développement web de l'ISET.</p>
+      <p>Passionnée par la création de solutions digitales innovantes, j'ai développé une solide expérience en développement web full-stack, applications mobiles Flutter, jeux Unity et infrastructure réseau.</p>
+      <p>Sérieuse, organisée et dotée d'un esprit d'initiative, je suis capable de travailler en équipe comme en autonomie sur des projets complexes.</p>
+      <div class="about-info">
+        <div class="about-info-item"><span>Localisation :</span> Sidi Bouzid, Tunisie</div>
+        <div class="about-info-item"><span>Email :</span> rahmabenali17@gmail.com</div>
+        <div class="about-info-item"><span>Téléphone :</span> +216 94 106 999</div>
+        <div class="about-info-item"><span>Disponibilité :</span> Stage / Emploi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div>
+    <div class="sec-title">Mes <span>compétences</span></div>
+    <div class="sec-line"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>🌐 Frontend</h4>
+        <div class="skill-tag-list">
+          <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
+          <span class="skill-tag">JavaScript</span><span class="skill-tag">Angular</span>
+          <span class="skill-tag">Twig</span><span class="skill-tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>⚙️ Backend</h4>
+        <div class="skill-tag-list">
+          <span class="skill-tag">PHP</span><span class="skill-tag">Symfony</span>
+          <span class="skill-tag">Laravel</span><span class="skill-tag">Java</span>
+          <span class="skill-tag">Spring Boot</span><span class="skill-tag">REST API</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>📱 Mobile</h4>
+        <div class="skill-tag-list">
+          <span class="skill-tag">Flutter</span><span class="skill-tag">Dart</span>
+          <span class="skill-tag">Android</span><span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Google Maps API</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>🗄️ Base de données</h4>
+        <div class="skill-tag-list">
+          <span class="skill-tag">MySQL</span><span class="skill-tag">SQL</span>
+          <span class="skill-tag">Doctrine ORM</span><span class="skill-tag">Firebase DB</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>🎮 Jeux & Multimédia</h4>
+        <div class="skill-tag-list">
+          <span class="skill-tag">Unity</span><span class="skill-tag">C#</span>
+          <span class="skill-tag">2D Physics</span><span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">Illustrator</span><span class="skill-tag">Figma</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>🔧 Outils & Réseau</h4>
+        <div class="skill-tag-list">
+          <span class="skill-tag">Git</span><span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Docker</span><span class="skill-tag">GNS3</span>
+          <span class="skill-tag">Linux</span><span class="skill-tag">Apache</span>
+          <span class="skill-tag">NFS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-title">Mes <span>projets</span></div>
+  <div class="sec-line"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">🌐</div></div>
+      <h3>Plateforme de Gestion d'Activités</h3>
+      <p>Application web complète avec gestion des activités, inscriptions, boutique et panel admin. Architecture MVC avec Symfony.</p>
+      <div class="project-stack">
+        <span>Symfony</span><span>PHP</span><span>Twig</span><span>Doctrine</span><span>MySQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">📱</div></div>
+      <h3>App Mobile de Transport</h3>
+      <p>Application multiservice : taxi, covoiturage, événements, livraison et location de véhicules. Géolocalisation temps réel et notifications push.</p>
+      <div class="project-stack">
+        <span>Flutter</span><span>Dart</span><span>Firebase</span><span>Google Maps API</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">🛒</div></div>
+      <h3>Site E-commerce</h3>
+      <p>SPA e-commerce avec catalogue produits, panier, gestion des commandes et interface responsive.</p>
+      <div class="project-stack">
+        <span>Angular</span><span>TypeScript</span><span>REST API</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">🎮</div></div>
+      <h3>Jeu 2D Éducatif</h3>
+      <p>Jeu éducatif 2D avec niveaux progressifs, système de score et animations interactives destiné aux enfants.</p>
+      <div class="project-stack">
+        <span>Unity</span><span>C#</span><span>2D Physics</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">🔌</div></div>
+      <h3>Projet Intégré Réseau & Système</h3>
+      <p>Simulation d'infrastructures réseau complexes avec GNS3 (protocoles, IP, routage). Configuration de services Web, NFS, BDD et monitoring.</p>
+      <div class="project-stack">
+        <span>GNS3</span><span>Linux</span><span>Apache</span><span>NFS</span><span>MySQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">🏪</div></div>
+      <h3>Gestion Magasin de Vente</h3>
+      <p>Application CRUD complète de gestion de stock, ventes et clients avec tableau de bord.</p>
+      <div class="project-stack">
+        <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Blade</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">💬</div></div>
+      <h3>Application Mobile Chat</h3>
+      <p>Messagerie en temps réel avec authentification, notifications push et gestion des conversations.</p>
+      <div class="project-stack">
+        <span>Android</span><span>Java</span><span>Firebase</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top"><div class="project-icon">💬</div></div>
+      <h3>Forum Web</h3>
+      <p>Plateforme de discussion avec gestion des utilisateurs, posts, commentaires et modération.</p>
+      <div class="project-stack">
+        <span>PHP</span><span>MySQL</span><span>HTML/CSS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--dark2); max-width:100%; padding: 0;">
+  <div style="max-width:1100px; margin:0 auto; padding: 60px;">
+    <div class="sec-title">Mon <span>expérience</span></div>
+    <div class="sec-line"></div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-dot">💼</div>
+        <div class="exp-content">
+          <div class="exp-date">02/2025 – 05/2025</div>
+          <div class="exp-title">Stagiaire Développeuse</div>
+          <div class="exp-company">Ahwa Solutions</div>
+          <div class="exp-desc"><ul>
+            <li>Développement d'un jeu éducatif interactif avec Unity (C#)</li>
+            <li>Tests fonctionnels et support technique sur la plateforme interne</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot">🎨</div>
+        <div class="exp-content">
+          <div class="exp-date">06/2024 – 09/2024</div>
+          <div class="exp-title">Assistante Communication Digitale</div>
+          <div class="exp-company">Agence Publicitaire Ryma Pub</div>
+          <div class="exp-desc"><ul>
+            <li>Création de contenus visuels (affiches, flyers) avec Photoshop & Illustrator</li>
+            <li>Gestion des réseaux sociaux et suivi des performances</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot">🏦</div>
+        <div class="exp-content">
+          <div class="exp-date">01/2023 – 02/2023</div>
+          <div class="exp-title">Stagiaire – Agent de Guichet</div>
+          <div class="exp-company">Poste Tunisienne</div>
+          <div class="exp-desc"><ul>
+            <li>Exécution des opérations courantes en respectant les procédures de sécurité</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<div id="education">
+  <div>
+    <div class="sec-title">Ma <span>formation</span></div>
+    <div class="sec-line"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2025 – En cours</div>
+        <div class="edu-degree">Cycle Ingénieur</div>
+        <div class="edu-school">ESPRIT – École Supérieure Privée d'Ingénierie et de Technologies, Tunis</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2022 – 2025</div>
+        <div class="edu-degree">Licence Multimédia & Développement Web</div>
+        <div class="edu-school">ISET – Institut Supérieur des Études Technologiques</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2021 – 2022</div>
+        <div class="edu-degree">Baccalauréat Scientifique</div>
+        <div class="edu-school">Lycée Privé Avicenne – Mention Assez Bien</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-title">Me <span>contacter</span></div>
+  <div class="sec-line"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div><div class="ci-label">Téléphone</div><div class="ci-value">+216 94 106 999</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉</div>
+        <div><div class="ci-label">Email</div><a href="mailto:rahmabenali17@gmail.com">rahmabenali17@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div><div class="ci-label">Localisation</div><div class="ci-value">Sidi Bouzid, Tunisie</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🔗</div>
+        <div><div class="ci-label">LinkedIn</div><a href="https://www.linkedin.com/in/rahma-kaddachi-241214331/" target="_blank">linkedin.com/in/rahma-kaddachi-241214331</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">💻</div>
+        <div><div class="ci-label">GitHub</div><a href="https://github.com/22mdwrahmakaddachi" target="_blank">github.com/22mdwrahmakaddachi</a></div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div style="font-size:48px;">🚀</div>
+      <div style="font-size:18px; font-weight:700; color:var(--white);">Travaillons ensemble</div>
+      <p>Je suis disponible pour un stage ou un poste en développement web, mobile ou logiciel. N'hésitez pas à me contacter !</p>
+      <a href="mailto:rahmabenali17@gmail.com" class="btn btn-primary">Envoyer un email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Rahma Kaddachi</span> · Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
